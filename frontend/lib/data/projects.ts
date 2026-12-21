@@ -4,6 +4,12 @@ import dc1 from "@/assets/images/data-center/img-001.png";
 import dc2 from "@/assets/images/data-center/img-002.png";
 import dc3 from "@/assets/images/data-center/img-003.png";
 import dc4 from "@/assets/images/data-center/img-004.png";
+import gl1 from "@/assets/images/garcia-lantern-hall/01-dusk-lantern.webp";
+import gl2 from "@/assets/images/garcia-lantern-hall/02-aerial-northeast.webp";
+import gl3 from "@/assets/images/garcia-lantern-hall/03-commons-street.webp";
+import gl4 from "@/assets/images/garcia-lantern-hall/04-lantern-interior.webp";
+import gl5 from "@/assets/images/garcia-lantern-hall/05-great-room.webp";
+import gl6 from "@/assets/images/garcia-lantern-hall/06-east-terrace.webp";
 import hr1 from "@/assets/images/high-rise/001.png";
 import hr2 from "@/assets/images/high-rise/002.png";
 import hr3 from "@/assets/images/high-rise/003.png";
@@ -271,5 +277,68 @@ export const projects: Project[] = [
     has3D: false,
     cameraPresets: null,
     galleryImages: [sp1, sp2, sp3, sp4, sp5, sp6, sp7, sp8, sp9],
+  },
+  {
+    slug: "garcia-lantern-hall",
+    title: "Garcia Lantern Hall (Concept Study)",
+    description:
+      "A concept study for a senior wing at Austin's Gus Garcia Recreation Center, prepared by SBI as an internal test run. It is not a City of Austin design and does not represent the City's plans or approval. The study explores attaching the wing to the gym's mural wall along a top-lit Commons Street, and proposes new places to honor the site's 2023 mural: a glass-walled Portrait Lantern at the entry and a community wall made in intergenerational workshops. North-light sawtooth roofs daylight the Great Room and studios, with rooftop solar and all-electric systems. Art shown is placeholder. For discussion only; not for permitting or construction.",
+    status: "concept",
+    tags: ["Civic", "Senior Center", "Concept Study", "All-Electric"],
+    coverImage: gl1,
+    // Built from the Rev A concept model meshes (the geometry behind the
+    // renders and the IFC); not Draco-compressed yet.
+    modelUrl: "/models/garcia_lantern_hall.glb?v=1",
+    modelSizeMB: 3.7,
+    has3D: true,
+    defaultCamera: {
+      position: [53.4, 21.6, -46.5],
+      target: [17.2, 2.4, -4.8],
+    },
+    cameraLimits: {
+      minDistance: 2,
+      maxDistance: 220,
+    },
+    cameraPresets: [
+      {
+        id: "aerial",
+        label: "Aerial View",
+        position: [53.4, 21.6, -46.5],
+        target: [17.2, 2.4, -4.8],
+      },
+      {
+        id: "lantern-arrival",
+        label: "Lantern Arrival",
+        position: [24, 6, -52],
+        target: [9.6, 5, -21.5],
+      },
+      {
+        id: "lantern-interior",
+        label: "Inside the Lantern",
+        position: [13.5, 4.8, -15.6],
+        target: [8, 4.6, -21],
+      },
+      {
+        id: "commons-street",
+        label: "Commons Street",
+        position: [7.7, 1.65, -11.7],
+        target: [6.8, 1.5, 12],
+      },
+      {
+        id: "great-room",
+        label: "Great Room",
+        position: [29.4, 2.2, 1.3],
+        target: [14.1, 2, -10.3],
+      },
+      {
+        id: "east-terrace",
+        label: "East Terrace",
+        position: [43.4, 3.6, 22],
+        target: [31.2, 3, 0.7],
+      },
+    ],
+    // No videoUrl yet: the walkthrough video still has to be uploaded to
+    // YouTube (the only video source the stage and CSP allow).
+    galleryImages: [gl1, gl2, gl3, gl4, gl5, gl6],
   },
 ];
