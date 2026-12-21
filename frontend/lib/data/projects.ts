@@ -280,6 +280,7 @@ export const projects: Project[] = [
     coverImage: sp1,
     has3D: false,
     cameraPresets: null,
+    videoUrl: "/videos/sienna_point.mp4?v=1",
     galleryImages: [sp1, sp2, sp3, sp4, sp5, sp6, sp7, sp8, sp9],
   },
   {

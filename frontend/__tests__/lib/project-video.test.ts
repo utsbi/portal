@@ -1,4 +1,7 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { projects } from "@/lib/data/projects";
 import { getProjectVideo } from "@/lib/viewer/video";
 
 describe("getProjectVideo()", () => {
@@ -27,5 +30,23 @@ describe("getProjectVideo()", () => {
     expect(getProjectVideo("https://example.com/videos/a.mp4")?.kind).not.toBe(
       "file",
     );
+  });
+});
+
+describe("project video data", () => {
+  it("only references video files that exist", () => {
+    for (const project of projects) {
+      const video = getProjectVideo(project.videoUrl);
+      if (video?.kind !== "file") continue;
+      const file = path.join(process.cwd(), "public", video.src.split("?")[0]);
+      expect(existsSync(file), project.slug).toBe(true);
+    }
+  });
+
+  it("adds the Sienna Point video without changing its concept entry", () => {
+    const project = projects.find((p) => p.slug === "sienna-point-home");
+    expect(project?.status).toBe("concept");
+    expect(project?.galleryImages).toHaveLength(9);
+    expect(getProjectVideo(project?.videoUrl)?.kind).toBe("file");
   });
 });
