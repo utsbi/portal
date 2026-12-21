@@ -93,6 +93,16 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // Project videos are versioned the same way.
+      {
+        source: "/videos/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
       {
         source: "/draco/:path*",
         headers: [

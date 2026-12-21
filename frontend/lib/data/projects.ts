@@ -86,6 +86,10 @@ export interface Project {
   modelScale?: number;
   /** Optional per-model exposure/light adjustments (lib/viewer/lighting.ts). */
   lighting?: Partial<ViewerLighting>;
+  /**
+   * YouTube URL, or an MP4 under /videos. Files are served with an immutable
+   * one-year cache header, so bump the `?v=` query whenever the file changes.
+   */
   videoUrl?: string;
   galleryImages: StaticImageData[];
 }
@@ -337,8 +341,7 @@ export const projects: Project[] = [
         target: [31.2, 8.5, 0.7],
       },
     ],
-    // No videoUrl yet: the walkthrough video still has to be uploaded to
-    // YouTube (the only video source the stage and CSP allow).
+    videoUrl: "/videos/garcia_lantern_hall.mp4?v=1",
     galleryImages: [gl1, gl2, gl3, gl4, gl5, gl6],
   },
 ];

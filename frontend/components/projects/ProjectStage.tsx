@@ -17,6 +17,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Project } from "@/lib/data/projects";
 import { cn } from "@/lib/utils";
+import { getProjectVideo } from "@/lib/viewer/video";
 import { CameraControlsUI } from "./CameraControlsUI";
 import type { Project3DViewerRef } from "./Project3DViewer";
 import { formatProjectNumber } from "./ProjectIndex";
@@ -54,10 +55,6 @@ function hasModel(project: Project) {
 
 function getDefaultMedia(project: Project): MediaSelection {
   return hasModel(project) ? { type: "model" } : { type: "image", index: 0 };
-}
-
-function getYouTubeId(url?: string) {
-  return url?.match(/(?:v=|\/)([\w-]{11})/)?.[1];
 }
 
 /** True on touch-first devices, where a drag should scroll the page. */
@@ -102,7 +99,7 @@ export function ProjectStage({ project, index, total }: ProjectStageProps) {
   }
 
   const images = project.galleryImages;
-  const videoId = getYouTubeId(project.videoUrl);
+  const video = getProjectVideo(project.videoUrl);
   const modelAvailable = hasModel(project) && failedModelSlug !== project.slug;
   const activeMedia: MediaSelection =
     media.type === "model" && !modelAvailable
@@ -146,7 +143,7 @@ export function ProjectStage({ project, index, total }: ProjectStageProps) {
 
   const mediaSummary = [
     modelAvailable ? "3D model" : null,
-    videoId ? "Video" : null,
+    video ? "Video" : null,
     `${images.length} ${images.length === 1 ? "image" : "images"}`,
   ]
     .filter(Boolean)
@@ -357,12 +354,27 @@ export function ProjectStage({ project, index, total }: ProjectStageProps) {
         )}
 
         {/* Video */}
-        {activeMedia.type === "video" && videoId && (
+        {activeMedia.type === "video" && video?.kind === "youtube" && (
           <iframe
-            src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+            src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
             title={`${project.title} video`}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
+            className="absolute inset-0 h-full w-full bg-black"
+          />
+        )}
+        {activeMedia.type === "video" && video?.kind === "file" && (
+          // Muted so autoplay is allowed on phones.
+          <video
+            key={video.src}
+            src={video.src}
+            poster={project.coverImage.src}
+            aria-label={`${project.title} walkthrough video`}
+            autoPlay
+            controls
+            muted
+            playsInline
+            preload="metadata"
             className="absolute inset-0 h-full w-full bg-black"
           />
         )}
@@ -400,20 +412,30 @@ export function ProjectStage({ project, index, total }: ProjectStageProps) {
               </MediaTile>
             </li>
           )}
-          {videoId && (
+          {video && (
             <li>
               <MediaTile
                 label="Play video"
                 active={activeMedia.type === "video"}
                 onClick={() => setMedia({ type: "video" })}
               >
-                {/* biome-ignore lint/performance/noImgElement: external YouTube thumbnail served from img.youtube.com; using next/image would require remote-domain config and change loading behavior */}
-                <img
-                  src={`https://img.youtube.com/vi/${videoId}/mqdefault.jpg`}
-                  alt=""
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover opacity-50"
-                />
+                {video.kind === "youtube" ? (
+                  // biome-ignore lint/performance/noImgElement: external YouTube thumbnail served from img.youtube.com; using next/image would require remote-domain config and change loading behavior
+                  <img
+                    src={`https://img.youtube.com/vi/${video.id}/mqdefault.jpg`}
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover opacity-50"
+                  />
+                ) : (
+                  <Image
+                    src={project.coverImage}
+                    alt=""
+                    fill
+                    sizes="120px"
+                    className="object-cover opacity-50"
+                  />
+                )}
                 <span className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-white">
                   <Play size={18} className="fill-sbi-green text-sbi-green" />
                   <span className="text-[10px] uppercase tracking-[0.2em]">
