@@ -288,12 +288,12 @@ export const projects: Project[] = [
     coverImage: gl1,
     // Built from the Rev A concept model meshes (the geometry behind the
     // renders and the IFC); not Draco-compressed yet.
-    modelUrl: "/models/garcia_lantern_hall.glb?v=1",
-    modelSizeMB: 3.7,
+    modelUrl: "/models/garcia_lantern_hall.glb?v=2",
+    modelSizeMB: 5.5,
     has3D: true,
     defaultCamera: {
-      position: [53.4, 21.6, -46.5],
-      target: [17.2, 2.4, -4.8],
+      position: [53.4, 27.1, -46.5],
+      target: [17.2, 7.9, -4.8],
     },
     cameraLimits: {
       minDistance: 2,
@@ -303,38 +303,38 @@ export const projects: Project[] = [
       {
         id: "aerial",
         label: "Aerial View",
-        position: [53.4, 21.6, -46.5],
-        target: [17.2, 2.4, -4.8],
+        position: [53.4, 27.1, -46.5],
+        target: [17.2, 7.9, -4.8],
       },
       {
         id: "lantern-arrival",
         label: "Lantern Arrival",
-        position: [24, 6, -52],
-        target: [9.6, 5, -21.5],
+        position: [24, 11.5, -52],
+        target: [9.6, 10.5, -21.5],
       },
       {
         id: "lantern-interior",
         label: "Inside the Lantern",
-        position: [13.5, 4.8, -15.6],
-        target: [8, 4.6, -21],
+        position: [13.5, 10.3, -15.6],
+        target: [8, 10.1, -21],
       },
       {
         id: "commons-street",
         label: "Commons Street",
-        position: [7.7, 1.65, -11.7],
-        target: [6.8, 1.5, 12],
+        position: [7.7, 7.15, -11.7],
+        target: [6.8, 7, 12],
       },
       {
         id: "great-room",
         label: "Great Room",
-        position: [29.4, 2.2, 1.3],
-        target: [14.1, 2, -10.3],
+        position: [29.4, 7.7, 1.3],
+        target: [14.1, 7.5, -10.3],
       },
       {
         id: "east-terrace",
         label: "East Terrace",
-        position: [43.4, 3.6, 22],
-        target: [31.2, 3, 0.7],
+        position: [43.4, 9.1, 22],
+        target: [31.2, 8.5, 0.7],
       },
     ],
     // No videoUrl yet: the walkthrough video still has to be uploaded to
