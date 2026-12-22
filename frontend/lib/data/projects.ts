@@ -278,8 +278,58 @@ export const projects: Project[] = [
     status: "concept",
     tags: ["Residential", "Mediterranean", "All-Electric", "Accessible"],
     coverImage: sp1,
-    has3D: false,
-    cameraPresets: null,
+    modelUrl: "/models/sienna_point.glb?v=1",
+    modelSizeMB: 7.9,
+    has3D: true,
+    // The GLB is in metres. Shown in feet so the viewer's 5-unit minimum
+    // camera height is about eye level.
+    modelScale: 3.28084,
+    defaultCamera: {
+      position: [150, 135, 150],
+      target: [0, 0, -55],
+    },
+    cameraLimits: {
+      minDistance: 8,
+      maxDistance: 500,
+    },
+    cameraPresets: [
+      {
+        id: "front",
+        label: "Front View",
+        position: [-66, 6.5, 84],
+        target: [2, 15, -6],
+      },
+      {
+        id: "entry",
+        label: "Entry",
+        position: [0, 6.3, 46],
+        target: [0, 8, 0],
+      },
+      {
+        id: "garage-solar",
+        label: "Garage & Solar",
+        position: [138, 36, 22],
+        target: [82, 8, -46],
+      },
+      {
+        id: "rear",
+        label: "Rear Terrace",
+        position: [9, 23, -119],
+        target: [0, 9, -54],
+      },
+      {
+        id: "pool",
+        label: "Pool Deck",
+        position: [48, 8.5, -92],
+        target: [-12, 5, -134],
+      },
+      {
+        id: "pool-aerial",
+        label: "Pool Aerial",
+        position: [-60, 62, -215],
+        target: [4, 0, -112],
+      },
+    ],
     videoUrl: "/videos/sienna_point.mp4?v=1",
     galleryImages: [sp1, sp2, sp3, sp4, sp5, sp6, sp7, sp8, sp9],
   },
